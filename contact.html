@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact și date firmă - CS Drobeta</title>
+<meta name="description" content="Cine suntem, datele firmei, contact, termeni și condiții și politica de confidențialitate - magazinul online oficial CS Drobeta.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#3457d5">
+<style>
+  :root {
+    --royal: #3457d5; --royal-dark: #2743a8; --navy: #0b1f44; --sky: #9fc9f2;
+    --paper: #f2f6fd; --ink: #101c34; --muted: #556490;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+  header { background: var(--navy); color: #fff; padding: 1rem 1.25rem; }
+  header .brand { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 0.85rem; }
+  header img { width: 48px; height: 48px; border-radius: 10px; }
+  header h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.04em; }
+  header p { margin: 0; font-size: 0.85rem; color: var(--sky); }
+  main { max-width: 720px; margin: 0 auto; padding: 1.25rem; }
+  .back { display: inline-block; margin-bottom: 0.75rem; color: var(--royal-dark); font-weight: 600; text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  .card { background: #fff; border-radius: 14px; padding: 1.25rem 1.35rem; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(11,31,68,0.08); }
+  h2 { margin: 0 0 0.6rem; font-size: 1.15rem; color: var(--navy); }
+  h3 { margin: 1rem 0 0.3rem; font-size: 0.98rem; color: var(--navy); }
+  p { margin: 0 0 0.6rem; }
+  ul { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+  li { margin-bottom: 0.25rem; }
+  a { color: var(--royal-dark); }
+  table.date { border-collapse: collapse; width: 100%; font-size: 0.95rem; table-layout: fixed; }
+  table.date td { padding: 0.4rem 0; border-bottom: 1px solid #e3ebf8; vertical-align: top; overflow-wrap: anywhere; }
+  table.date td:first-child { color: var(--muted); width: 36%; padding-right: 0.75rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.4rem 0 0.9rem; }
+  .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.65rem 1.1rem; border-radius: 999px; border: 0; font: inherit; font-weight: 700; color: #fff !important; text-decoration: none; cursor: pointer; }
+  .btn-call { background: var(--royal); }
+  .btn-call:hover { background: var(--royal-dark); }
+  .btn-wa { background: #25D366; }
+  .btn-wa:hover { background: #1ebe5b; }
+  .btn-mail { background: var(--navy); }
+  .small { font-size: 0.85rem; color: var(--muted); }
+  footer { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 0.5rem 1.25rem 2rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="icon-192.png" alt="Sigla CS Drobeta">
+    <div>
+      <h1>CS DROBETA</h1>
+      <p>Magazin online oficial</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <a class="back" href="/">&larr; Înapoi la magazin</a>
+
+  <section class="card" id="cine-suntem">
+    <h2>Cine suntem</h2>
+    <p>Magazinul online oficial CS Drobeta este operat de <strong>ASE FOOTBALL MANAGEMENT SRL</strong>, firmă din Drobeta-Turnu Severin, distribuitor autorizat Macron. Aici găsești tricourile oficiale ale clubului, eșarfe și accesorii pentru suporteri.</p>
+    <p>Produsele personalizate (nume, număr, inscripții) se realizează la comandă. Pentru orice întrebare despre mărimi, stoc sau personalizare ne poți scrie sau suna.</p>
+  </section>
+
+  <section class="card" id="contact">
+    <h2>Contact</h2>
+    <div class="btns">
+      <button type="button" class="btn btn-call" id="call-btn">&#128222; Sună-ne</button>
+      <a class="btn btn-wa" id="wa-btn" href="#" target="_blank" rel="noopener">&#128172; WhatsApp</a>
+      <a class="btn btn-mail" href="mailto:contact@echipamente-personalizate.ro">&#9993; Email</a>
+    </div>
+    <p class="small">Număr de telefon: apasă pe „Sună-ne” (pe telefon se deschide apelul direct, pe calculator se afișează numărul).</p>
+    <p id="phone-reveal" class="small" style="display:none; font-weight:700; color:var(--navy);"></p>
+    <p>Email: <a href="mailto:contact@echipamente-personalizate.ro">contact@echipamente-personalizate.ro</a><br>
+    Adresă: Str. Dr. Babeș nr. 25, Drobeta-Turnu Severin, jud. Mehedinți, cod poștal 220191</p>
+  </section>
+
+  <section class="card" id="date-firma">
+    <h2>Datele firmei</h2>
+    <table class="date">
+      <tr><td>Denumire</td><td>ASE FOOTBALL MANAGEMENT SRL</td></tr>
+      <tr><td>CUI</td><td>39429041</td></tr>
+      <tr><td>Nr. ordine în registrul comerțului</td><td>J2018000299252</td></tr>
+      <tr><td>Sediu</td><td>Str. Dr. Babeș nr. 25, Drobeta-Turnu Severin, jud. Mehedinți, cod poștal 220191</td></tr>
+      <tr><td>Email</td><td>contact@echipamente-personalizate.ro</td></tr>
+      <tr><td>Cont bancar (IBAN)</td><td>RO02 INGB 0000 9999 0799 7749, titular ASE FOOTBALL MANAGEMENT SRL</td></tr>
+    </table>
+    <p style="margin-top:0.8rem" class="small">Pentru reclamații: <a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a> &middot; <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">Soluționarea online a litigiilor (SOL)</a></p>
+  </section>
+
+  <section class="card" id="termeni">
+    <h2>Termeni și condiții</h2>
+    <ul>
+      <li><strong>Comanda.</strong> Alegi produsele, completezi datele și trimiți comanda prin formularul de pe site. Prețurile sunt exprimate în lei (RON).</li>
+      <li><strong>Plata.</strong> Online cu cardul (procesată de Stripe pe pagina lor securizată) sau, pentru firme, prin transfer bancar (IBAN). Nu stocăm și nu vedem datele cardului tău.</li>
+      <li><strong>Livrarea.</strong> Prin curier la adresă (30 lei), la locker (20 lei) sau prin ridicare personală (gratuit, în baza înțelegerii cu noi). Transportul se adaugă la totalul comenzii.</li>
+      <li><strong>Produse personalizate.</strong> Se execută la cererea clientului și nu pot fi returnate (art. 16 lit. c din OUG 34/2014).</li>
+      <li><strong>Retur.</strong> Dreptul de retragere în 14 zile calendaristice pentru produsele nepersonalizate, conform politicii de retur din josul paginii principale. Rambursarea se face în același mod în care ai plătit, în maximum 14 zile de la primirea produselor returnate.</li>
+      <li><strong>Reclamații.</strong> Ne poți scrie oricând la adresa de email de mai sus. Te poți adresa și ANPC sau platformei SOL.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="confidentialitate">
+    <h2>Politica de confidențialitate</h2>
+    <p>Operatorul datelor tale personale este <strong>ASE FOOTBALL MANAGEMENT SRL</strong> (datele de contact sunt mai sus).</p>
+    <h3>Ce date colectăm</h3>
+    <p>Numele, numărul de telefon, emailul, adresa de livrare și detaliile comenzii, adică exact ce completezi în formularul de comandă.</p>
+    <h3>De ce le folosim</h3>
+    <ul>
+      <li>pentru a primi, pregăti, livra și factura comanda ta;</li>
+      <li>pentru a te contacta în legătură cu comanda;</li>
+      <li>pentru obligațiile legale de contabilitate și facturare.</li>
+    </ul>
+    <h3>Cui le transmitem</h3>
+    <p>Doar în măsura necesară comenzii: firmei de curierat, procesatorului de plăți Stripe (la plata cu cardul), programului de facturare și serviciului prin care primim comenzile pe email. Nu vindem datele tale și nu le folosim pentru publicitate.</p>
+    <h3>Cât timp le păstrăm</h3>
+    <p>Cât este necesar comenzii și garanțiilor, iar documentele financiar-contabile (facturi) pe durata prevăzută de lege.</p>
+    <h3>Drepturile tale</h3>
+    <p>Ai dreptul de acces, rectificare, ștergere, restricționare, portabilitate și opoziție, conform GDPR. Ne scrii la contact@echipamente-personalizate.ro. Te poți adresa și Autorității Naționale de Supraveghere a Prelucrării Datelor cu Caracter Personal (<a href="https://www.dataprotection.ro" target="_blank" rel="noopener">ANSPDCP</a>).</p>
+    <h3>Cookie-uri</h3>
+    <p>Site-ul nu folosește cookie-uri de urmărire, de analiză sau de publicitate.</p>
+  </section>
+</main>
+
+<footer>CS Drobeta &middot; Magazin online oficial</footer>
+
+<script>
+  // Numărul nu apare în clar în pagină; se compune la apăsare.
+  (function () {
+    var p = ['+40', '742', '225', '862'];
+    var intl = p[0] + p[1] + p[2] + p[3];
+    var local = '0' + p[1] + ' ' + p[2] + ' ' + p[3];
+    document.getElementById('wa-btn').href = 'https://wa.me/' + intl.replace('+', '');
+    var reveal = document.getElementById('phone-reveal');
+    document.getElementById('call-btn').addEventListener('click', function () {
+      var touch = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+      if (touch) { window.location.href = 'tel:' + intl; return; }
+      reveal.style.display = 'block';
+      reveal.textContent = local;
+    });
+  })();
+</script>
+</body>
+</html>
