@@ -129,11 +129,13 @@
   .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.2rem; }
   .inp { display: flex; align-items: center; gap: 0.55rem; border: 1.5px solid var(--line); border-radius: 12px; padding: 0.1rem 0.75rem; background: #fff; color: var(--muted); }
   .inp:focus-within { border-color: var(--royal); }
+  .inp select { flex: 1; width: 100%; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 0.95rem; padding: 0.6rem 0; color: var(--ink); background: transparent; }
+  #adr-box { margin-top: 0.9rem; }
   .inp input, .inp textarea { flex: 1; width: auto; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 0.95rem; padding: 0.6rem 0; color: var(--ink); background: transparent; resize: none; }
   .inp .ic { align-self: flex-start; margin-top: 0.7rem; }
   .inp:not(:has(textarea)) .ic { align-self: center; margin-top: 0; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
-  @media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .two { grid-template-columns: 1fr; gap: 0; } }
   .tiles { display: grid; gap: 0.6rem; }
   .tiles.t2 { grid-template-columns: 1fr 1fr; }
   .tiles.t3 { grid-template-columns: repeat(3, 1fr); }
@@ -456,7 +458,6 @@
         <div class="field"><label>Telefon</label><div class="inp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><input type="text" id="cust-phone" placeholder="Ex: 07xx xxx xxx"></div></div>
       </div>
       <div class="field"><label>Email (ca s&#259; &#238;&#539;i putem r&#259;spunde)</label><div class="inp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><input type="email" id="cust-email" placeholder="Ex: ion@email.com"></div></div>
-      <div class="field"><label id="address-label">Adres&#259; de livrare</label><div class="inp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><textarea id="cust-address" rows="2" placeholder="Ex: Str. Exemplu nr. 10, Drobeta-Turnu Severin, jud. Mehedin&#539;i"></textarea></div></div>
       <div class="field" id="pers-box">
         <button type="button" class="pers-add" id="pers-add">+ ADAUG&#258; PERSONALIZARE</button>
         <p class="pers-hint" id="pers-hint" style="display:none">Nume + num&#259;r pe tricou &middot; <b>25 lei / tricou</b>. Scrie c&#226;te un r&#226;nd pentru fiecare tricou personalizat.</p>
@@ -478,6 +479,22 @@
         <label class="tile"><input type="radio" name="delivery" value="home" checked><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span><b>Curier la adres&#259;</b><small>Ajunge la u&#537;a ta</small></span><span class="fee"><span class="fee-home">30</span> lei</span></label>
         <label class="tile"><input type="radio" name="delivery" value="locker"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span><b>Locker</b><small>FANbox, easybox, GLS, DPD</small></span><span class="fee"><span class="fee-locker">20</span> lei</span></label>
         <label class="tile"><input type="radio" name="delivery" value="pickup"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></span><span><b>Ridicare personal&#259;</b><small>F&#259;r&#259; transport</small></span><span class="fee" style="color:var(--ok,#1f9d55)">Gratuit</span></label>
+      </div>
+      <div id="adr-box">
+        <div class="field only-locker" style="display:none"><label for="adr-firma">Firma lockerului</label><div class="inp"><select id="adr-firma"><option value="">Alege firma</option><option>FANbox (FAN Courier)</option><option>easybox (Sameday)</option><option>DPD Box</option><option>GLS</option><option>Alt punct de ridicare</option></select></div></div>
+        <div class="two">
+          <div class="field"><label for="adr-judet">Județ</label><div class="inp"><select id="adr-judet" autocomplete="address-level1"><option value="">Alege județul</option><option>Alba</option><option>Arad</option><option>Argeș</option><option>Bacău</option><option>Bihor</option><option>Bistrița-Năsăud</option><option>Botoșani</option><option>Brașov</option><option>Brăila</option><option>București</option><option>Buzău</option><option>Caraș-Severin</option><option>Călărași</option><option>Cluj</option><option>Constanța</option><option>Covasna</option><option>Dâmbovița</option><option>Dolj</option><option>Galați</option><option>Giurgiu</option><option>Gorj</option><option>Harghita</option><option>Hunedoara</option><option>Ialomița</option><option>Iași</option><option>Ilfov</option><option>Maramureș</option><option>Mehedinți</option><option>Mureș</option><option>Neamț</option><option>Olt</option><option>Prahova</option><option>Satu Mare</option><option>Sălaj</option><option>Sibiu</option><option>Suceava</option><option>Teleorman</option><option>Timiș</option><option>Tulcea</option><option>Vaslui</option><option>Vâlcea</option><option>Vrancea</option></select></div></div>
+          <div class="field"><label for="adr-loc">Localitate</label><div class="inp"><input type="text" id="adr-loc" placeholder="Ex: Drobeta-Turnu Severin" maxlength="80" autocomplete="address-level2"></div></div>
+        </div>
+        <div class="two only-home">
+          <div class="field"><label for="adr-str">Stradă (scrie „-” dacă nu are nume)</label><div class="inp"><input type="text" id="adr-str" placeholder="Ex: Str. Crișan" maxlength="80"></div></div>
+          <div class="field"><label for="adr-nr">Număr</label><div class="inp"><input type="text" id="adr-nr" placeholder="Ex: 10" maxlength="80"></div></div>
+        </div>
+        <div class="two only-home">
+          <div class="field"><label for="adr-bloc">Bloc, scară, etaj, apartament (dacă ai)</label><div class="inp"><input type="text" id="adr-bloc" placeholder="Ex: bl. 3, sc. 1, et. 2, ap. 7" maxlength="80"></div></div>
+          <div class="field"><label for="adr-cp">Cod poștal (dacă îl știi)</label><div class="inp"><input type="text" id="adr-cp" placeholder="Ex: 220191" maxlength="80" inputmode="numeric" autocomplete="postal-code"></div></div>
+        </div>
+        <div class="field only-locker" style="display:none"><label for="adr-locker">Numele sau locul lockerului</label><div class="inp"><input type="text" id="adr-locker" placeholder="Ex: Kaufland, Bd. Tudor Vladimirescu" maxlength="120"></div></div>
       </div>
     </section>
 
@@ -570,15 +587,30 @@ document.querySelectorAll('.fee-home').forEach(function(el) { el.textContent = S
 document.querySelectorAll('.fee-locker').forEach(function(el) { el.textContent = LOCKER_FEE; });
 
 function updateAddressField() {
-  var label = document.getElementById('address-label');
-  var addr = document.getElementById('cust-address');
-  if (getDelivery() === 'locker') {
-    label.textContent = 'Locker ales / punct fix de livrare (curier, localitate, nume locker)';
-    addr.placeholder = 'Ex: Sameday easybox Mercur, Drobeta-Turnu Severin sau FANbox Kaufland, Craiova';
-  } else {
-    label.textContent = 'Adresă de livrare';
-    addr.placeholder = 'Ex: Str. Exemplu nr. 10, Drobeta-Turnu Severin, jud. Mehedinți';
-  }
+  var d = getDelivery();
+  document.getElementById('adr-box').style.display = d === 'pickup' ? 'none' : '';
+  document.querySelectorAll('.only-home').forEach(function (e) { e.style.display = d === 'home' ? '' : 'none'; });
+  document.querySelectorAll('.only-locker').forEach(function (e) { e.style.display = d === 'locker' ? '' : 'none'; });
+}
+updateAddressField();
+
+function adrVal(id) { return document.getElementById(id).value.replace(/\s+/g, ' ').replace(/[\s,]+$/, '').trim(); }
+
+// Adresa ramane un singur text pentru email, Stripe si factura, mereu in aceeasi ordine.
+// Intoarce {text} sau {lipsa, id} pentru primul camp necompletat.
+function getAddress() {
+  var d = getDelivery();
+  if (d === 'pickup') { return { text: 'RIDICARE PERSONALA' }; }
+  var req = d === 'locker'
+    ? [['adr-firma', 'firma lockerului'], ['adr-judet', 'județul'], ['adr-loc', 'localitatea'], ['adr-locker', 'numele lockerului']]
+    : [['adr-judet', 'județul'], ['adr-loc', 'localitatea'], ['adr-str', 'strada'], ['adr-nr', 'numărul']];
+  for (var i = 0; i < req.length; i++) { if (!adrVal(req[i][0])) { return { lipsa: req[i][1], id: req[i][0] }; } }
+  var loc = 'Loc. ' + adrVal('adr-loc') + ', Jud. ' + adrVal('adr-judet');
+  if (d === 'locker') { return { text: adrVal('adr-firma') + ', ' + adrVal('adr-locker') + ', ' + loc }; }
+  var str = adrVal('adr-str');
+  if (/^(-+|nu are|f[aă]r[aă].*)$/i.test(str)) { str = ''; }
+  else if (!/^(str|bd|bld|b-dul|bulevard|aleea|al\.|calea|pia[tțţ]a|p-[tțţ]a|[sșş]os|intr|fund|drum|splai|prel)/i.test(str)) { str = 'Str. ' + str; }
+  return { text: [(str ? str + ' ' : '') + 'nr. ' + adrVal('adr-nr').replace(/^n(r|um[aă]r(ul)?)\.?\s*/i, ''), adrVal('adr-bloc'), loc, adrVal('adr-cp') ? 'CP ' + adrVal('adr-cp') : ''].filter(Boolean).join(', ') };
 }
 
 var PERS_FEE = 25;
@@ -652,7 +684,8 @@ document.getElementById('send-order').addEventListener('click', function() {
   var name = document.getElementById('cust-name').value.trim();
   var phone = document.getElementById('cust-phone').value.trim();
   var email = document.getElementById('cust-email').value.trim();
-  var address = document.getElementById('cust-address').value.trim();
+  var adr = getAddress();
+  var address = adr.text || '';
   var notes = document.getElementById('cust-notes').value.trim();
   var errorEl = document.getElementById('error-msg');
 
@@ -685,13 +718,17 @@ document.getElementById('send-order').addEventListener('click', function() {
     errorEl.style.display = 'block';
     return;
   }
-  if (name === '' || phone === '' || address === '') {
-    errorEl.textContent = (getDelivery() === 'locker')
-      ? 'Completeaza numele, telefonul si lockerul dorit.'
-      : 'Completeaza numele, telefonul si adresa de livrare.';
+  function stop(msg, id) {
+    errorEl.textContent = msg;
     errorEl.style.display = 'block';
-    return;
+    var el = document.getElementById(id);
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.focus({ preventScroll: true });
   }
+  if (name === '') { stop('Completează numele și prenumele.', 'cust-name'); return; }
+  var tel = phone.replace(/[\s.\-\/()]/g, '').replace(/^(\+|00)40/, '0');
+  if (!/^0[237]\d{8}$/.test(tel) && !/^(\+|00)\d{8,14}$/.test(tel)) { stop('Verifică telefonul: trebuie să aibă 10 cifre, de exemplu 0722 123 456.', 'cust-phone'); return; }
+  if (adr.lipsa) { stop('Completează ' + adr.lipsa + ', la „Cum primești comanda”.', adr.id); return; }
   errorEl.style.display = 'none';
 
   var totals = recalcTotal();
